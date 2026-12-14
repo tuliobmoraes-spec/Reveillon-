@@ -1,0 +1,475 @@
+{
+ "titulo": "Réveillon da família",
+ "valorAdulto": 10,
+ "chope": {
+  "preco": 14.5,
+  "litrosPorPessoa": 3,
+  "ok": false
+ },
+ "pessoas": [
+  {
+   "id": "p1",
+   "nome": "Tulio",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p2",
+   "nome": "Fernanda",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p3",
+   "nome": "Marcela",
+   "tipo": "c",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p4",
+   "nome": "Denise",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p5",
+   "nome": "Solange",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p6",
+   "nome": "Alcione",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p7",
+   "nome": "Thaíse",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p8",
+   "nome": "Bia",
+   "tipo": "c",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p9",
+   "nome": "Bela",
+   "tipo": "b",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p10",
+   "nome": "Teresinha",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p11",
+   "nome": "Henrique",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p12",
+   "nome": "Iêda",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p13",
+   "nome": "Luan",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p14",
+   "nome": "Cacá",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p15",
+   "nome": "Ramiro",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p16",
+   "nome": "Gel",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p17",
+   "nome": "Daisy",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p18",
+   "nome": "Julia",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p19",
+   "nome": "Igor",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p20",
+   "nome": "Maria",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p21",
+   "nome": "Nicao",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p22",
+   "nome": "Luiza",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p23",
+   "nome": "Dilo",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p24",
+   "nome": "Sabrina",
+   "tipo": "c",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p25",
+   "nome": "Maíra",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p26",
+   "nome": "Fábio",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p27",
+   "nome": "Mathias",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p28",
+   "nome": "Alessandra",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p29",
+   "nome": "Pedro",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p30",
+   "nome": "Mariah",
+   "tipo": "c",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p31",
+   "nome": "Saleti",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p32",
+   "nome": "Ema Luzia",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p33",
+   "nome": "Lauro",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p34",
+   "nome": "Muricao",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p35",
+   "nome": "Bimba",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p36",
+   "nome": "Fabricia",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p37",
+   "nome": "Gordo",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p38",
+   "nome": "Murilo",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p39",
+   "nome": "Vivian",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p40",
+   "nome": "Antônio",
+   "tipo": "b",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p41",
+   "nome": "Cícero",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p42",
+   "nome": "Mariana",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p43",
+   "nome": "Enrico",
+   "tipo": "b",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p44",
+   "nome": "Eliane",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p45",
+   "nome": "Gabriel",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p46",
+   "nome": "Lucimar",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p47",
+   "nome": "Branco",
+   "tipo": "a",
+   "chope": true,
+   "pago": 0
+  },
+  {
+   "id": "p48",
+   "nome": "Hiuka",
+   "tipo": "a",
+   "chope": false,
+   "pago": 0
+  },
+  {
+   "id": "p49",
+   "nome": "Nicolas",
+   "tipo": "c",
+   "chope": false,
+   "pago": 0
+  }
+ ],
+ "compras": [
+  {
+   "id": "c1",
+   "cat": "Bebidas",
+   "item": "Água sem gás 500 ml (fardo c/ 12)",
+   "qtd": 6,
+   "un": "fardo",
+   "preco": 9.48,
+   "ok": false
+  },
+  {
+   "id": "c2",
+   "cat": "Bebidas",
+   "item": "Água com gás 500 ml (fardo c/ 12)",
+   "qtd": 3,
+   "un": "fardo",
+   "preco": 9.48,
+   "ok": false
+  },
+  {
+   "id": "c3",
+   "cat": "Bebidas",
+   "item": "Refrigerante cola 2 L",
+   "qtd": 5,
+   "un": "garrafa",
+   "preco": 11,
+   "ok": false
+  },
+  {
+   "id": "c4",
+   "cat": "Bebidas",
+   "item": "Guaraná 2 L",
+   "qtd": 2,
+   "un": "garrafa",
+   "preco": 8.5,
+   "ok": false
+  },
+  {
+   "id": "c5",
+   "cat": "Bebidas",
+   "item": "Suco de uva 1 L",
+   "qtd": 2,
+   "un": "caixa",
+   "preco": 10,
+   "ok": false
+  },
+  {
+   "id": "c6",
+   "cat": "Bebidas",
+   "item": "Suco de laranja 1 L",
+   "qtd": 2,
+   "un": "caixa",
+   "preco": 8,
+   "ok": false
+  },
+  {
+   "id": "c7",
+   "cat": "Frutas",
+   "item": "Uva",
+   "qtd": 3.7,
+   "un": "kg",
+   "preco": 12,
+   "ok": false
+  },
+  {
+   "id": "c8",
+   "cat": "Decoração",
+   "item": "Balões branco e dourado (pct 50)",
+   "qtd": 2,
+   "un": "pacote",
+   "preco": 20,
+   "ok": false
+  },
+  {
+   "id": "c9",
+   "cat": "Decoração",
+   "item": "Letreiro / painel Feliz 2027",
+   "qtd": 1,
+   "un": "unid.",
+   "preco": 35,
+   "ok": false
+  },
+  {
+   "id": "c10",
+   "cat": "Descartáveis",
+   "item": "Pratos descartáveis (pct 10)",
+   "qtd": 10,
+   "un": "pacote",
+   "preco": 5,
+   "ok": false
+  },
+  {
+   "id": "c11",
+   "cat": "Descartáveis",
+   "item": "Talheres descartáveis (pct 50)",
+   "qtd": 2,
+   "un": "pacote",
+   "preco": 10,
+   "ok": false
+  },
+  {
+   "id": "c12",
+   "cat": "Descartáveis",
+   "item": "Guardanapos (pct 50)",
+   "qtd": 4,
+   "un": "pacote",
+   "preco": 4,
+   "ok": false
+  },
+  {
+   "id": "c13",
+   "cat": "Descartáveis",
+   "item": "Sacos de lixo 100 L (pct 10)",
+   "qtd": 1,
+   "un": "pacote",
+   "preco": 12,
+   "ok": false
+  }
+ ],
+ "v": 1,
+ "upd": null
+}

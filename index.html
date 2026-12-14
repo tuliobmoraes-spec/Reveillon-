@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Réveillon da família</title>
+<meta property="og:title" content="Réveillon da família">
+<meta property="og:description" content="Quem já pagou, quanto falta e a lista de compras da virada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--card:light-dark(#f4f6fb,#141d30);--ink:light-dark(#111726,#eef1f8);--mut:light-dark(#5b6478,#9aa4bb);--sea:#0d2c54;--hot:#e6336f;--ok:light-dark(#11835a,#3fd193);--warn:light-dark(#b25a00,#ffb15c);--line:light-dark(#e1e5ef,#24304a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Unbounded,Outfit,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700;background:var(--hot);color:#fff}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:28px;padding-bottom:24px;position:relative;z-index:1}
+header svg{position:absolute;top:0;right:0;width:min(46%,320px);height:100%;z-index:0;opacity:.6}
+.cd{font-size:15px;opacity:.85;font-weight:600}
+header h1{font-size:clamp(30px,8vw,48px);margin:6px 0 18px}
+.bar{height:14px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hot);border-radius:99px;width:0;transition:width .5s}
+.big{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:10px}
+.big .num{font-size:clamp(34px,9vw,52px)}
+.big span{opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips b{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
+</style>
+<header>
+<svg viewBox="200 0 200 220" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+<defs><g id="bu"><g stroke-width="3" stroke-linecap="round"><path d="M0-14V-40"/><path d="M0 14V40"/><path d="M-14 0H-40"/><path d="M14 0H40"/><path d="M10-10L28-28"/><path d="M-10 10L-28 28"/><path d="M-10-10L-28-28"/><path d="M10 10L28 28"/></g><g stroke="none"><circle cy="-46" r="3"/><circle cy="46" r="3"/><circle cx="-46" r="3"/><circle cx="46" r="3"/><circle cx="33" cy="-33" r="3"/><circle cx="-33" cy="33" r="3"/><circle cx="-33" cy="-33" r="3"/><circle cx="33" cy="33" r="3"/></g></g></defs>
+<use href="#bu" transform="translate(330 60)" stroke="#e6336f" fill="#e6336f"/>
+<use href="#bu" transform="translate(255 32) scale(.55)" stroke="#fff" fill="#fff" opacity=".7"/>
+<use href="#bu" transform="translate(372 150) scale(.45)" stroke="#7fd4ff" fill="#7fd4ff" opacity=".8"/>
+
+</svg>
+<div class="wrap">
+<div class="cd" id="cd">Réveillon 2027</div>
+<h1 id="tt">Réveillon da família</h1>
+<div class="big"><span class="num" id="arr">R$ 0</span><span id="de">carregando…</span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="chips" id="chips"></div>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav button{flex:1;background:transparent;color:var(--mut);padding:0 8px}
+nav button[aria-selected=true]{background:var(--card);color:var(--ink)}
+main{padding:16px 0 40px}
+.msg{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--card);font-weight:600}
+.msg.err{color:#fff;background:#b3261e}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input{flex:1 1 180px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--mut);min-height:36px;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.list{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid transparent;text-align:left;width:100%;color:var(--ink);font-weight:400}
+button.it{min-height:0}
+.it .n{font-weight:700;font-size:17px}
+.it .s{color:var(--mut);font-size:14px}
+.it .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;background:var(--line);color:var(--ink)}
+.tag.ch{background:#ffd24a;color:#4a3500}
+.st{font-size:13px;font-weight:700}
+.st.pago{color:var(--ok)}.st.parcial{color:var(--warn)}.st.pendente{color:var(--hot)}.st.isento{color:var(--mut)}
+.cat{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 6px}
+.chk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px}
+.box{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0;display:grid;place-items:center;color:var(--ok);font-size:22px}
+.box[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.done .n{text-decoration:line-through;opacity:.6}
+.tot{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;font-weight:700;border-top:2px solid var(--line);margin-top:8px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kp div{background:var(--card);border-radius:14px;padding:14px}
+.kp .num{font-size:26px;display:block;margin-top:4px}
+.kp small{color:var(--mut);font-weight:600}
+h2{font-size:20px;margin:24px 0 10px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows b{font-variant-numeric:tabular-nums}
+.adm{margin-top:32px;padding:16px;border-radius:14px;border:1px dashed var(--line)}
+.adm p{color:var(--mut);font-size:14px;margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:1 1 160px}
+.fab{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+dialog{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,25,.55)}
+dialog form{padding:18px;display:grid;gap:12px}
+dialog h3{margin:0;font-family:Unbounded,sans-serif;font-size:19px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.danger{background:transparent;color:#d0364d;border:1px solid var(--line)}
+.sm{font-size:13px;color:var(--mut)}
+</style>
+<nav><div class="wrap" role="tablist">
+<button role="tab" data-t="pag" aria-selected="true">Pagamentos</button>
+<button role="tab" data-t="com" aria-selected="false">Compras</button>
+<button role="tab" data-t="res" aria-selected="false">Resumo</button>
+</div></nav>
+<main><div class="wrap">
+<div id="msg"></div>
+<div id="view"><p class="sm">Carregando…</p></div>
+<section class="adm" id="adm"></section>
+</div></main>
+
+<dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
+
+<script>
+{
+const OWNER='tuliobmoraes-spec',REPO='Reveillon-',FILE='dados.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+(Math.round((+n||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:(Math.round(n*100)%100?2:0),maximumFractionDigits:2});
+const brl2=n=>'R$ '+(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{if(typeof v==='number')return v;const t=String(v||'').trim().replace(/\s|R\$/g,'');const x=t.includes(',')?t.replace(/\./g,'').replace(',','.'):t;const n=parseFloat(x);return isFinite(n)?n:0};
+const TIPO={a:'Adulto',c:'Criança',b:'Bebê'};
+let S=null,sha=null,admin=false,busy=false;
+const ui={tab:'pag',f:'todos',q:''};
+const tok=()=>{try{return localStorage.getItem('rev-token')||''}catch(e){return ''}};
+const setTok=t=>{try{t?localStorage.setItem('rev-token',t):localStorage.removeItem('rev-token')}catch(e){}};
+const gh=(u,o={})=>fetch(u,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tok(),...(o.headers||{})}});
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+
+function norm(){S.pessoas=S.pessoas||[];S.compras=S.compras||[];S.chope=S.chope||{preco:0,litrosPorPessoa:3,ok:false};S.valorAdulto=+S.valorAdulto||0;S.pessoas.forEach(p=>{p.pago=+p.pago||0});}
+function calc(){
+  const P=S.pessoas,ad=P.filter(p=>p.tipo==='a').length,cr=P.filter(p=>p.tipo==='c').length,bb=P.filter(p=>p.tipo==='b').length,chN=P.filter(p=>p.chope).length;
+  const litros=Math.ceil(chN*(+S.chope.litrosPorPessoa||0)/10)*10,chCusto=litros*(+S.chope.preco||0),chExtra=chN?Math.ceil(chCusto/chN/5)*5:0;
+  const dev=p=>(p.tipo==='a'?S.valorAdulto:0)+(p.chope?chExtra:0);
+  const st=p=>{const d=dev(p);return d<=0?'isento':p.pago>=d?'pago':p.pago>0?'parcial':'pendente'};
+  const compras=S.compras.reduce((s,c)=>s+c.qtd*c.preco,0),gasto=S.compras.filter(c=>c.ok).reduce((s,c)=>s+c.qtd*c.preco,0)+(S.chope.ok?chCusto:0);
+  const total=P.reduce((s,p)=>s+dev(p),0),arr=P.reduce((s,p)=>s+p.pago,0),pagantes=P.filter(p=>dev(p)>0),quitados=pagantes.filter(p=>st(p)==='pago').length;
+  return {ad,cr,bb,chN,litros,chCusto,chExtra,dev,st,compras,gasto,total,arr,pagantes:pagantes.length,quitados}
+}
+
+function countdown(){const now=new Date(),t=new Date(2027,0,1,0,0,0),ms=t-now;let s;
+  if(ms<=0)s='Feliz 2027!';else{const d=Math.floor(ms/864e5);s=d>=1?'Faltam '+d+(d===1?' dia':' dias')+' para 2027':'Faltam '+Math.floor(ms/36e5)+'h'+String(Math.floor(ms/6e4)%60).padStart(2,'0')+' para 2027'}
+  $('#cd').textContent=s}
+
+function head(C){
+  $('#tt').textContent=S.titulo||'Réveillon da família';
+  $('#arr').textContent=brl(C.arr);
+  $('#de').textContent='arrecadados de '+brl(C.total);
+  $('#pb').style.width=(C.total?Math.min(100,C.arr/C.total*100):0)+'%';
+  $('#chips').innerHTML=[C.quitados+' de '+C.pagantes+' já pagaram','Adulto: '+brl(S.valorAdulto),'Com chope: '+brl(S.valorAdulto+C.chExtra)].map(t=>'<b>'+esc(t)+'</b>').join('');
+}
+
+function vPag(C){
+  const q=ui.q.trim().toLowerCase();
+  const L=S.pessoas.filter(p=>(ui.f==='todos'||(ui.f==='pend'?['pendente','parcial'].includes(C.st(p)):C.st(p)===ui.f))&&(!q||p.nome.toLowerCase().includes(q)));
+  const F=[['todos','Todos'],['pend','Falta pagar'],['pago','Pagos']];
+  const lbl={pago:'Pago',parcial:'Parcial',pendente:'Pendente',isento:'Não paga'};
+  return `<div class="tools"><input id="q" type="search" placeholder="Buscar nome" value="${esc(ui.q)}" aria-label="Buscar nome">
+  <div class="seg">${F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${ui.f===k}">${t}</button>`).join('')}</div></div>
+  ${admin?'<div class="fab"><button class="sec" data-a="addp">+ Pessoa</button><button class="sec" data-a="cobr">Copiar cobrança</button></div>':'<div class="fab"><button class="sec" data-a="cobr">Copiar lista de quem falta</button></div>'}
+  <div class="list">${L.map(p=>{const s=C.st(p),d=C.dev(p);
+    const tags=(p.tipo!=='a'?`<span class="tag">${TIPO[p.tipo]}</span>`:'')+(p.chope?'<span class="tag ch">chope</span>':'');
+    const val=s==='isento'?'':s==='parcial'?brl(p.pago)+' de '+brl(d):brl(d);
+    const inner=`<div><div class="n">${esc(p.nome)}${tags}</div><div class="st ${s}">${lbl[s]}</div></div><div class="v">${esc(val)}</div>`;
+    return admin?`<button class="it" data-p="${esc(p.id)}">${inner}</button>`:`<div class="it">${inner}</div>`}).join('')||'<p class="sm">Ninguém nesse filtro.</p>'}</div>`;
+}
+
+function vCom(C){
+  const cats=[...new Set(S.compras.map(c=>c.cat))];
+  const row=c=>`<div class="it chk ${c.ok?'done':''}">${admin?`<button class="box" data-k="${esc(c.id)}" aria-pressed="${!!c.ok}" aria-label="Comprado">✓</button>`:`<span class="box" aria-pressed="${!!c.ok}" role="img" aria-label="${c.ok?'Comprado':'Não comprado'}">${c.ok?'✓':''}</span>`}
+   ${admin?`<button class="it" style="padding:0;background:none" data-c="${esc(c.id)}">`:'<div>'}<div class="n">${esc(c.item)}</div><div class="s">${esc(String(c.qtd).replace('.',','))} ${esc(c.un)} × ${brl2(c.preco)}</div>${admin?'</button>':'</div>'}
+   <div class="v">${brl2(c.qtd*c.preco)}</div></div>`;
+  return `${admin?'<div class="fab"><button class="sec" data-a="addc">+ Item</button></div>':''}
+  ${cats.map(k=>`<div class="cat">${esc(k)}</div><div class="list">${S.compras.filter(c=>c.cat===k).map(row).join('')}</div>`).join('')}
+  <div class="tot"><span>Compras gerais</span><span>${brl2(C.compras)}</span></div>
+  <div class="cat">Chope · pago só por quem bebe</div>
+  <div class="it chk ${S.chope.ok?'done':''}">${admin?`<button class="box" data-a="chok" aria-pressed="${!!S.chope.ok}" aria-label="Chope comprado">✓</button>`:`<span class="box" aria-pressed="${!!S.chope.ok}" role="img" aria-label="${S.chope.ok?'Comprado':'Não comprado'}">${S.chope.ok?'✓':''}</span>`}
+   <div><div class="n">Chope · ${C.litros} litros</div><div class="s">${C.chN} pessoas × ${String(S.chope.litrosPorPessoa).replace('.',',')} L, ${brl2(S.chope.preco)} o litro</div></div><div class="v">${brl2(C.chCusto)}</div></div>`;
+}
+
+function vRes(C){
+  const r=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="kp"><div><small>Pessoas</small><span class="num">${C.ad+C.cr+C.bb}</span></div><div><small>Adultos</small><span class="num">${C.ad}</span></div><div><small>Crianças e bebês</small><span class="num">${C.cr+C.bb}</span></div><div><small>Bebem chope</small><span class="num">${C.chN}</span></div></div>
+  <h2>Quanto cada um paga</h2><div class="rows">${r('Adulto',brl2(S.valorAdulto))+r('Adulto que bebe chope',brl2(S.valorAdulto+C.chExtra))+r('Crianças e bebês','não pagam')}</div>
+  <h2>Caixa</h2><div class="rows">${r('Total a arrecadar',brl2(C.total))+r('Já arrecadado',brl2(C.arr))+r('Falta arrecadar',brl2(C.total-C.arr))+r('Custo das compras gerais',brl2(C.compras))+r('Custo do chope',brl2(C.chCusto))+r('Já gasto (itens marcados)',brl2(C.gasto))+r('Saldo em caixa',brl2(C.arr-C.gasto))}</div>
+  ${admin?'<div class="fab"><button class="sec" data-a="cfg">Ajustar valores</button></div>':''}`;
+}
+
+function vAdm(){
+  if(admin)return `<b>Área do administrador</b><p>Você pode marcar pagamentos e compras. Cada mudança é salva na hora e aparece para todos em 1 a 2 minutos.</p><div class="row"><button class="sec" data-a="sair">Sair deste aparelho</button></div>`;
+  return `<b>Área do administrador</b><p>Para marcar pagamentos e compras, cole o token do GitHub. Ele fica guardado só neste aparelho.</p><div class="row"><input id="tk" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="Token do GitHub"><button data-a="entrar">Entrar</button></div>`;
+}
+
+function render(){
+  if(!S)return;const C=calc();head(C);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===ui.tab));
+  $('#view').innerHTML=ui.tab==='pag'?vPag(C):ui.tab==='com'?vCom(C):vRes(C);
+  $('#adm').innerHTML=vAdm();
+}
+function msg(t,err){$('#msg').innerHTML=t?`<p class="msg ${err?'err':''}">${esc(t)}</p>`:''}
+
+async function loadPublic(){const r=await fetch(FILE+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('não achei '+FILE);S=await r.json();norm()}
+async function loadAdmin(){const r=await gh(API+'?t='+Date.now(),{cache:'no-store'});if(r.status===401)throw Object.assign(new Error('token'),{auth:1});if(!r.ok)throw new Error('GitHub respondeu '+r.status);const j=await r.json();sha=j.sha;S=JSON.parse(b64d(j.content));norm()}
+
+async function save(change,what){
+  if(busy){msg('Aguarde, ainda salvando a mudança anterior.');return}
+  busy=true;const before=JSON.stringify(S);change();render();msg('Salvando…');
+  S.v=(S.v||0)+1;S.upd=new Date().toISOString();
+  try{const r=await gh(API,{method:'PUT',body:JSON.stringify({message:what+' ('+new Date().toLocaleString('pt-BR')+')',content:b64e(JSON.stringify(S,null,1)),sha})});
+    if(r.status===409||r.status===422){S=JSON.parse(before);await loadAdmin();render();msg('Os dados mudaram enquanto você editava. Recarreguei a versão atual: confira e faça de novo.',1)}
+    else if(r.status===401){S=JSON.parse(before);render();msg('O token expirou ou foi apagado. Entre de novo com um token novo.',1)}
+    else if(!r.ok){S=JSON.parse(before);render();msg('Não consegui salvar (GitHub respondeu '+r.status+'). Tente de novo.',1)}
+    else{sha=(await r.json()).content.sha;msg('Salvo: '+what+'.');setTimeout(()=>{if($('#msg').textContent.startsWith('Salvo'))msg('')},3000)}
+  }catch(e){S=JSON.parse(before);render();msg('Sem conexão: a mudança não foi salva.',1)}
+  busy=false;render();
+}
+
+/* dialogs */
+const dlg=$('#dlg'),df=$('#dform');
+function open(html,onOk){df.innerHTML=html;df.onsubmit=e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;if(sub==='x'){dlg.close();return}onOk(sub,new FormData(df));dlg.close()};dlg.showModal()}
+function dPessoa(p){const C=calc(),novo=!p;p=p||{id:'p'+Date.now(),nome:'',tipo:'a',chope:false,pago:0};const d=C.dev(p);
+  open(`<h3>${novo?'Nova pessoa':esc(p.nome)}</h3>
+  ${novo?'':`<div class="two"><button value="pagou" type="submit">Pagou ${brl(d)}</button><button value="zerar" type="submit" class="sec">Não pagou</button></div>`}
+  <label>Nome<input name="nome" value="${esc(p.nome)}" required></label>
+  <div class="two"><label>Tipo<select name="tipo">${Object.entries(TIPO).map(([k,t])=>`<option value="${k}" ${p.tipo===k?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label>Bebe chope<select name="chope"><option value="0">Não</option><option value="1" ${p.chope?'selected':''}>Sim</option></select></label></div>
+  <label>Valor pago (R$)<input name="pago" inputmode="decimal" value="${p.pago?String(p.pago).replace('.',','):''}" placeholder="0"></label>
+  <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>
+  ${novo?'':'<button value="del" type="submit" class="danger" formnovalidate>Remover da lista</button>'}`,
+  (sub,f)=>{
+    if(sub==='del'){save(()=>{S.pessoas=S.pessoas.filter(x=>x.id!==p.id)},'removeu '+p.nome);return}
+    const nome=String(f.get('nome')||'').trim();if(!nome)return;
+    const upd={nome,tipo:f.get('tipo'),chope:f.get('chope')==='1',pago:num(f.get('pago'))};
+    save(()=>{let x=S.pessoas.find(y=>y.id===p.id);if(!x){x={id:p.id};S.pessoas.push(x)}Object.assign(x,upd);
+      if(sub==='pagou'){x.pago=calc().dev(x)}if(sub==='zerar')x.pago=0},
+      sub==='pagou'?nome+' pagou':sub==='zerar'?nome+' sem pagamento':(novo?'adicionou ':'editou ')+nome)});
+}
+function dItem(c){const novo=!c;c=c||{id:'c'+Date.now(),cat:'Bebidas',item:'',qtd:1,un:'unid.',preco:0,ok:false};
+  const cats=[...new Set(S.compras.map(x=>x.cat).concat(['Bebidas','Frutas','Decoração','Descartáveis']))];
+  open(`<h3>${novo?'Novo item':esc(c.item)}</h3>
+  <label>Item<input name="item" value="${esc(c.item)}" required></label>
+  <label>Categoria<select name="cat">${cats.map(k=>`<option ${k===c.cat?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+  <div class="two"><label>Quantidade<input name="qtd" inputmode="decimal" value="${String(c.qtd).replace('.',',')}"></label><label>Unidade<input name="un" value="${esc(c.un)}"></label></div>
+  <label>Preço por unidade (R$)<input name="preco" inputmode="decimal" value="${String(c.preco).replace('.',',')}"></label>
+  <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>
+  ${novo?'':'<button value="del" type="submit" class="danger" formnovalidate>Remover item</button>'}`,
+  (sub,f)=>{if(sub==='del'){save(()=>{S.compras=S.compras.filter(x=>x.id!==c.id)},'removeu '+c.item);return}
+    const u={item:String(f.get('item')||'').trim(),cat:f.get('cat'),qtd:num(f.get('qtd')),un:String(f.get('un')||'').trim(),preco:num(f.get('preco'))};if(!u.item)return;
+    save(()=>{let x=S.compras.find(y=>y.id===c.id);if(!x){x={id:c.id,ok:false};S.compras.push(x)}Object.assign(x,u)},(novo?'adicionou ':'editou ')+u.item)});
+}
+function dCfg(){open(`<h3>Ajustar valores</h3>
+  <label>Nome da festa<input name="titulo" value="${esc(S.titulo)}"></label>
+  <label>Valor por adulto (R$)<input name="va" inputmode="decimal" value="${String(S.valorAdulto).replace('.',',')}"></label>
+  <div class="two"><label>Chope: preço do litro<input name="cp" inputmode="decimal" value="${String(S.chope.preco).replace('.',',')}"></label><label>Litros por pessoa<input name="cl" inputmode="decimal" value="${String(S.chope.litrosPorPessoa).replace('.',',')}"></label></div>
+  <p class="sm">O valor extra do chope é o custo dividido entre quem bebe, arredondado para cima de R$ 5 em R$ 5.</p>
+  <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>`,
+  (sub,f)=>save(()=>{S.titulo=String(f.get('titulo')||'').trim()||S.titulo;S.valorAdulto=num(f.get('va'));S.chope.preco=num(f.get('cp'));S.chope.litrosPorPessoa=num(f.get('cl'))},'ajustou valores'))}
+
+async function cobranca(){const C=calc();const L=S.pessoas.filter(p=>['pendente','parcial'].includes(C.st(p)));
+  const t='*'+(S.titulo||'Réveillon')+'* 🎆\nAinda falta acertar:\n'+L.map(p=>'• '+p.nome+' — '+brl(C.dev(p)-p.pago)).join('\n')+'\n\nAdulto: '+brl(S.valorAdulto)+' · com chope: '+brl(S.valorAdulto+C.chExtra)+'\n'+location.href.split('#')[0];
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);msg('Lista copiada. É só colar no WhatsApp.')}catch(e){open(`<h3>Copie a mensagem</h3><textarea style="width:100%;min-height:220px;font:inherit;padding:10px;border-radius:12px">${esc(t)}</textarea><button value="x" type="submit">Fechar</button>`,()=>{})}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('dialog'))return;
+  if(b.dataset.t){ui.tab=b.dataset.t;history.replaceState(null,'','#'+ui.tab);render();return}
+  if(b.dataset.f){ui.f=b.dataset.f;render();return}
+  if(b.dataset.p){dPessoa(S.pessoas.find(p=>p.id===b.dataset.p));return}
+  if(b.dataset.c){dItem(S.compras.find(c=>c.id===b.dataset.c));return}
+  if(b.dataset.k){const c=S.compras.find(x=>x.id===b.dataset.k);save(()=>{c.ok=!c.ok},(c.ok?'desmarcou ':'comprou ')+c.item);return}
+  const a=b.dataset.a;
+  if(a==='addp')dPessoa();else if(a==='addc')dItem();else if(a==='cfg')dCfg();else if(a==='cobr')cobranca();
+  else if(a==='chok')save(()=>{S.chope.ok=!S.chope.ok},S.chope.ok?'desmarcou chope':'comprou chope');
+  else if(a==='sair'){setTok('');admin=false;sha=null;render();msg('Você saiu da área do administrador neste aparelho.')}
+  else if(a==='entrar'){const t=$('#tk').value.trim();if(!t)return;setTok(t);boot(true)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
+
+async function boot(fromLogin){
+  const h=location.hash.slice(1);if(['pag','com','res'].includes(h))ui.tab=h;
+  try{
+    if(tok()){try{await loadAdmin();admin=true;if(fromLogin)msg('Pronto! Toque em uma pessoa para marcar o pagamento.')}catch(e){admin=false;if(e.auth){setTok('');msg('Esse token não funcionou. Confira se ele tem acesso de escrita ao repositório '+REPO+'.',1)}else msg('Não consegui falar com o GitHub agora. Mostrando a versão publicada.',1);if(!S)await loadPublic()}}
+    else await loadPublic();
+  }catch(e){msg('Não consegui carregar os dados. Recarregue a página.',1);return}
+  render();
+}
+countdown();setInterval(countdown,60000);
+boot();
+}
+</script>
+</body>
+</html>
