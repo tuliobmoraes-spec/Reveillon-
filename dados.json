@@ -472,13 +472,5 @@
  ],
  "v": 1,
  "upd": null,
- "pratos": [
-  {
-   "id": "r1",
-   "familia": "Família do Túlio",
-   "prato": "Pastel",
-   "tipo": "s",
-   "obs": ""
-  }
- ]
+ "pratos": []
 }
