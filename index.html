@@ -192,7 +192,7 @@ function vPra(){
     return admin?`<button class="it" data-r="${esc(x.id)}">${inner}</button>`:`<div class="it">${inner}</div>`};
   return `<div class="cnt"><div><small>Salgados</small><span class="num">${sal}</span></div><div><small>Doces</small><span class="num">${doc}</span></div></div>
   <div class="tools"><div class="seg">${F.map(([k,t])=>`<button data-pf="${k}" aria-pressed="${ui.pf===k}">${t}</button>`).join('')}</div></div>
-  ${admin?'<div class="fab"><button class="sec" data-a="addr">+ Prato</button></div>':''}
+  <div class="fab">${admin?'<button class="sec" data-a="addr">+ Prato</button>':''}${P.length?'<button class="sec" data-a="expw">Enviar lista no grupo</button>':''}</div>
   <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':'Ninguém avisou o prato ainda. Cada família leva um prato à sua escolha: avise o organizador para entrar na lista.')+'</p>'}</div>`;
 }
 function dPrato(x){const novo=!x;x=x||{id:'r'+Date.now(),membros:[],prato:'',tipo:'s',obs:''};
@@ -309,6 +309,11 @@ function dCfg(){open(`<h3>Ajustar valores</h3>
   <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>`,
   (sub,f)=>save(()=>{S.titulo=String(f.get('titulo')||'').trim()||S.titulo;S.valorAdulto=num(f.get('va'));S.chope.preco=num(f.get('cp'));S.chope.litrosPorPessoa=num(f.get('cl'))},'ajustou valores'))}
 
+function txtPratos(){const P=S.pratos,g=t=>P.filter(x=>x.tipo===t).sort((a,b)=>a.prato.localeCompare(b.prato,'pt-BR'));
+  const bl=(t,L)=>L.length?'*'+t+' ('+L.length+')*\n'+L.map(x=>'• '+x.prato+' — '+quem(x)+(x.obs?' ('+x.obs+')':'')).join('\n'):'';
+  return ['*'+(S.titulo||'Réveillon')+' — pratos* 🍽️',bl('Salgados',g('s')),bl('Doces',g('d')),location.href.split('#')[0]+'#pra'].filter(Boolean).join('\n\n')}
+async function shareTxt(t,ok){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);msg(ok)}catch(e){open(`<h3>Copie a mensagem</h3><textarea style="width:100%;min-height:220px;font:inherit;padding:10px;border-radius:12px">${esc(t)}</textarea><button value="x" type="submit">Fechar</button>`,()=>{})}}
 async function cobranca(){const C=calc();const L=S.pessoas.filter(p=>['pendente','parcial'].includes(C.st(p)));
   const t='*'+(S.titulo||'Réveillon')+'* 🎆\nAinda falta acertar:\n'+L.map(p=>'• '+p.nome+' — '+brl(C.dev(p)-p.pago)).join('\n')+'\n\nAdulto: '+brl(S.valorAdulto)+' · com chope: '+brl(S.valorAdulto+C.chExtra)+'\n'+location.href.split('#')[0];
   try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
@@ -323,7 +328,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(b.dataset.c){dItem(S.compras.find(c=>c.id===b.dataset.c));return}
   if(b.dataset.k){const c=S.compras.find(x=>x.id===b.dataset.k);save(()=>{c.ok=!c.ok},(c.ok?'desmarcou ':'comprou ')+c.item);return}
   const a=b.dataset.a;
-  if(a==='addp')dPessoa();else if(a==='addr')dPrato();else if(a==='addc')dItem();else if(a==='cfg')dCfg();else if(a==='cobr')cobranca();
+  if(a==='expw')shareTxt(txtPratos(),'Lista de pratos copiada. É só colar no WhatsApp.');else if(a==='addp')dPessoa();else if(a==='addr')dPrato();else if(a==='addc')dItem();else if(a==='cfg')dCfg();else if(a==='cobr')cobranca();
   else if(a==='chok')save(()=>{S.chope.ok=!S.chope.ok},S.chope.ok?'desmarcou chope':'comprou chope');
   else if(a==='sair'){setTok('');admin=false;sha=null;render();msg('Você saiu da área do administrador neste aparelho.')}
   else if(a==='entrar'){const t=$('#tk').value.trim();if(!t)return;setTok(t);boot(true)}
