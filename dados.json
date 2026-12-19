@@ -470,7 +470,19 @@
    "ok": false
   }
  ],
- "v": 1,
- "upd": null,
- "pratos": []
+ "v": 2,
+ "upd": "2026-12-19T14:09:12.182Z",
+ "pratos": [
+  {
+   "id": "r1797689308632",
+   "prato": "Torta de bolacha",
+   "tipo": "d",
+   "obs": "",
+   "membros": [
+    "p2",
+    "p3",
+    "p1"
+   ]
+  }
+ ]
 }
