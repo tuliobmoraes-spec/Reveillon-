@@ -78,6 +78,11 @@ button.it{min-height:0}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;background:var(--line);color:var(--ink)}
 .tag.ch{background:#ffd24a;color:#4a3500}
 .tag.doce{background:#ffd3e2;color:#7a1238}.tag.sal{background:#d7ecff;color:#0d3a66}
+.mem{max-height:38vh;overflow:auto;display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:6px}
+.mem label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:10px;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer}
+.mem label:has(input:checked){background:var(--card)}
+.mem input{width:22px;height:22px;min-height:0;accent-color:var(--hot);flex:none}
+.mem small{color:var(--mut);font-weight:400;margin-left:auto;font-size:13px}
 .cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.cnt div{background:var(--card);border-radius:14px;padding:12px 14px}.cnt .num{font-size:28px;display:block}.cnt small{color:var(--mut);font-weight:600}
 .st{font-size:13px;font-weight:700}
 .st.pago{color:var(--ok)}.st.parcial{color:var(--warn)}.st.pendente{color:var(--hot)}.st.isento{color:var(--mut)}
@@ -177,28 +182,39 @@ function vPag(C){
     return admin?`<button class="it" data-p="${esc(p.id)}">${inner}</button>`:`<div class="it">${inner}</div>`}).join('')||'<p class="sm">Ninguém nesse filtro.</p>'}</div>`;
 }
 
+const quem=x=>{const n=(x.membros||[]).map(id=>(S.pessoas.find(p=>p.id===id)||{}).nome).filter(Boolean);
+  return n.length?(n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0]):(x.familia||'')};
 function vPra(){
   const P=S.pratos,sal=P.filter(x=>x.tipo==='s').length,doc=P.filter(x=>x.tipo==='d').length;
   const L=P.filter(x=>ui.pf==='todos'||x.tipo===ui.pf);
   const F=[['todos','Todos'],['s','Salgados'],['d','Doces']];
-  const it=x=>{const inner=`<div><div class="n">${esc(x.prato)}<span class="tag ${x.tipo==='d'?'doce':'sal'}">${x.tipo==='d'?'Doce':'Salgado'}</span></div><div class="s">${esc(x.familia)}${x.obs?' · '+esc(x.obs):''}</div></div><div></div>`;
+  const it=x=>{const inner=`<div><div class="n">${esc(x.prato)}<span class="tag ${x.tipo==='d'?'doce':'sal'}">${x.tipo==='d'?'Doce':'Salgado'}</span></div><div class="s">${esc(quem(x))}${x.obs?' · '+esc(x.obs):''}</div></div><div></div>`;
     return admin?`<button class="it" data-r="${esc(x.id)}">${inner}</button>`:`<div class="it">${inner}</div>`};
   return `<div class="cnt"><div><small>Salgados</small><span class="num">${sal}</span></div><div><small>Doces</small><span class="num">${doc}</span></div></div>
   <div class="tools"><div class="seg">${F.map(([k,t])=>`<button data-pf="${k}" aria-pressed="${ui.pf===k}">${t}</button>`).join('')}</div></div>
   ${admin?'<div class="fab"><button class="sec" data-a="addr">+ Prato</button></div>':''}
-  <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':'Nenhuma família avisou o prato ainda. Cada família leva um prato à sua escolha: avise o organizador para entrar na lista.')+'</p>'}</div>`;
+  <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':'Ninguém avisou o prato ainda. Cada família leva um prato à sua escolha: avise o organizador para entrar na lista.')+'</p>'}</div>`;
 }
-function dPrato(x){const novo=!x;x=x||{id:'r'+Date.now(),familia:'',prato:'',tipo:'s',obs:''};
+function dPrato(x){const novo=!x;x=x||{id:'r'+Date.now(),membros:[],prato:'',tipo:'s',obs:''};
+  const sel=new Set(x.membros||[]);
+  const outro={};S.pratos.forEach(y=>{if(y.id!==x.id)(y.membros||[]).forEach(id=>outro[id]=y.prato)});
+  const ord=[...S.pessoas].sort((a,b)=>(sel.has(b.id)-sel.has(a.id))||a.nome.localeCompare(b.nome,'pt-BR'));
   open(`<h3>${novo?'Novo prato':esc(x.prato)}</h3>
-  <label>Família<input name="familia" value="${esc(x.familia)}" placeholder="Família do Tulio" required></label>
   <label>Prato<input name="prato" value="${esc(x.prato)}" placeholder="Lasanha" required></label>
   <label>Tipo<select name="tipo"><option value="s">Salgado</option><option value="d" ${x.tipo==='d'?'selected':''}>Doce</option></select></label>
-  <label>Observação (opcional)<input name="obs" value="${esc(x.obs||'')}" placeholder="sem lactose, serve 15…"></label>
+  <label>Quem leva<input id="mq" type="search" placeholder="Buscar nome" autocomplete="off"></label>
+  <div class="mem" id="mem">${ord.map(p=>`<label data-nm="${esc(p.nome.toLowerCase())}"><input type="checkbox" name="m" value="${esc(p.id)}" ${sel.has(p.id)?'checked':''}>${esc(p.nome)}${outro[p.id]?`<small>já leva ${esc(outro[p.id])}</small>`:''}</label>`).join('')}</div>
+  <p class="sm" id="msel"></p>
+  <label>Observação (opcional)<input name="obs" value="${esc(x.obs||'')}" placeholder="sem lactose, sem glúten…"></label>
   <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>
   ${novo?'':'<button value="del" type="submit" class="danger" formnovalidate>Remover prato</button>'}`,
   (sub,f)=>{if(sub==='del'){save(()=>{S.pratos=S.pratos.filter(y=>y.id!==x.id)},'removeu '+x.prato);return}
-    const u={familia:String(f.get('familia')||'').trim(),prato:String(f.get('prato')||'').trim(),tipo:f.get('tipo')==='d'?'d':'s',obs:String(f.get('obs')||'').trim()};if(!u.familia||!u.prato)return;
-    save(()=>{let y=S.pratos.find(z=>z.id===x.id);if(!y){y={id:x.id};S.pratos.push(y)}Object.assign(y,u)},(novo?'adicionou ':'editou ')+u.prato)});
+    const u={prato:String(f.get('prato')||'').trim(),tipo:f.get('tipo')==='d'?'d':'s',obs:String(f.get('obs')||'').trim(),membros:f.getAll('m').map(String)};
+    if(!u.prato)return;if(!u.membros.length&&!x.familia){$('#msel').textContent='Marque pelo menos uma pessoa que vai levar o prato.';return false}
+    save(()=>{let y=S.pratos.find(z=>z.id===x.id);if(!y){y={id:x.id};S.pratos.push(y)}Object.assign(y,u);if(u.membros.length)delete y.familia},(novo?'adicionou ':'editou ')+u.prato)});
+  const upd=()=>{const n=[...df.querySelectorAll('#mem input:checked')].map(i=>i.parentElement.textContent.replace(/já leva.*$/,'').trim());$('#msel').textContent=n.length?'Marcados: '+n.join(', '):'Marque quem vai levar este prato.'};
+  df.oninput=e=>{if(e.target.id==='mq'){const q=e.target.value.trim().toLowerCase();df.querySelectorAll('#mem label').forEach(l=>{l.style.display=!q||l.dataset.nm.includes(q)?'':'none'})}else upd()};
+  upd();
 }
 
 function vCom(C){
@@ -253,7 +269,8 @@ async function save(change,what){
 
 /* dialogs */
 const dlg=$('#dlg'),df=$('#dform');
-function open(html,onOk){df.innerHTML=html;df.onsubmit=e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;if(sub==='x'){dlg.close();return}onOk(sub,new FormData(df));dlg.close()};dlg.showModal()}
+function open(html,onOk){df.innerHTML=html;df.oninput=null;df.onsubmit=e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;if(sub==='x'){dlg.close();return}if(onOk(sub,new FormData(df))===false)return;dlg.close()};dlg.showModal()}
+df.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mq')e.preventDefault()});
 function dPessoa(p){const C=calc(),novo=!p;p=p||{id:'p'+Date.now(),nome:'',tipo:'a',chope:false,pago:0};const d=C.dev(p);
   open(`<h3>${novo?'Nova pessoa':esc(p.nome)}</h3>
   ${novo?'':`<div class="two"><button value="pagou" type="submit">Pagou ${brl(d)}</button><button value="zerar" type="submit" class="sec">Não pagou</button></div>`}
