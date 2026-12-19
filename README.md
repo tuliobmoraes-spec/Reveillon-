@@ -1,4 +1,4 @@
-# Réveillon da família
+# Réveillon Braga 2027
 
 Página para controlar o rateio do réveillon: quem já pagou, quanto falta e a lista de compras.
 
