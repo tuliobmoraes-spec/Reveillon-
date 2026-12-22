@@ -130,13 +130,15 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
 <script>
 {
 const OWNER='tuliobmoraes-spec',REPO='Reveillon-',FILE='dados.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE;
+const FORM_URL='https://script.google.com/macros/s/AKfycbwNcOd5erQ-8RMzHWujL56U_S_XpJbRVCQxX3F84flLmsDJgdnqx_4AESzDLUoWwCSYCQ/exec';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+(Math.round((+n||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:(Math.round(n*100)%100?2:0),maximumFractionDigits:2});
 const brl2=n=>'R$ '+(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=v=>{if(typeof v==='number')return v;const t=String(v||'').trim().replace(/\s|R\$/g,'');const x=t.includes(',')?t.replace(/\./g,'').replace(',','.'):t;const n=parseFloat(x);return isFinite(n)?n:0};
 const TIPO={a:'Adulto',c:'Criança',b:'Bebê'};
-let S=null,sha=null,admin=false,busy=false;
+let S=null,sha=null,admin=false,busy=false,FP=[],fpAt=0;
+const allP=()=>S.pratos.concat(FP);
 const ui={tab:'pag',f:'todos',q:'',pf:'todos'};
 const tok=()=>{try{return localStorage.getItem('rev-token')||''}catch(e){return ''}};
 const setTok=t=>{try{t?localStorage.setItem('rev-token',t):localStorage.removeItem('rev-token')}catch(e){}};
@@ -184,33 +186,36 @@ function vPag(C){
 
 const quem=x=>{const n=(x.membros||[]).map(id=>(S.pessoas.find(p=>p.id===id)||{}).nome).filter(Boolean);
   return n.length?(n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0]):(x.familia||'')};
+async function loadFP(force){if(!FORM_URL||(!force&&Date.now()-fpAt<20000))return;fpAt=Date.now();
+  try{const r=await fetch(FORM_URL+'?t='+Date.now());const j=await r.json();FP=(j.pratos||[]).map(x=>({id:String(x.id),prato:String(x.prato||''),tipo:x.tipo==='d'?'d':'s',obs:String(x.obs||''),membros:(x.membros||[]).map(String),form:true}));render()}catch(e){}}
 function vPra(){
-  const P=S.pratos,sal=P.filter(x=>x.tipo==='s').length,doc=P.filter(x=>x.tipo==='d').length;
+  const P=allP(),sal=P.filter(x=>x.tipo==='s').length,doc=P.filter(x=>x.tipo==='d').length;
   const L=P.filter(x=>ui.pf==='todos'||x.tipo===ui.pf);
   const F=[['todos','Todos'],['s','Salgados'],['d','Doces']];
   const it=x=>{const inner=`<div><div class="n">${esc(x.prato)}<span class="tag ${x.tipo==='d'?'doce':'sal'}">${x.tipo==='d'?'Doce':'Salgado'}</span></div><div class="s">${esc(quem(x))}${x.obs?' · '+esc(x.obs):''}</div></div><div></div>`;
-    return admin?`<button class="it" data-r="${esc(x.id)}">${inner}</button>`:`<div class="it">${inner}</div>`};
+    return admin&&!x.form?`<button class="it" data-r="${esc(x.id)}">${inner}</button>`:`<div class="it">${inner}</div>`};
   return `<div class="cnt"><div><small>Salgados</small><span class="num">${sal}</span></div><div><small>Doces</small><span class="num">${doc}</span></div></div>
   <div class="tools"><div class="seg">${F.map(([k,t])=>`<button data-pf="${k}" aria-pressed="${ui.pf===k}">${t}</button>`).join('')}</div></div>
-  <div class="fab">${admin?'<button class="sec" data-a="addr">+ Prato</button>':''}${P.length?'<button class="sec" data-a="expw">Enviar lista no grupo</button>':''}</div>
-  <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':'Ninguém avisou o prato ainda. Cada família leva um prato à sua escolha: avise o organizador para entrar na lista.')+'</p>'}</div>`;
+  <div class="fab">${FORM_URL?'<button data-a="envr">Vou levar um prato</button>':''}${admin?'<button class="sec" data-a="addr">+ Prato</button>':''}${P.length?'<button class="sec" data-a="expw">Enviar lista no grupo</button>':''}</div>
+  <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':'Ninguém avisou o prato ainda. Cada família leva um prato à sua escolha: toque em Vou levar um prato e marque quem vai levar.')+'</p>'}</div>`;
 }
-function dPrato(x){const novo=!x;x=x||{id:'r'+Date.now(),membros:[],prato:'',tipo:'s',obs:''};
+function dPrato(x,viaForm){const novo=!x;x=x||{id:'r'+Date.now(),membros:[],prato:'',tipo:'s',obs:''};
   const sel=new Set(x.membros||[]);
-  const outro={};S.pratos.forEach(y=>{if(y.id!==x.id)(y.membros||[]).forEach(id=>outro[id]=y.prato)});
+  const outro={};allP().forEach(y=>{if(y.id!==x.id)(y.membros||[]).forEach(id=>outro[id]=y.prato)});
   const ord=[...S.pessoas].sort((a,b)=>(sel.has(b.id)-sel.has(a.id))||a.nome.localeCompare(b.nome,'pt-BR'));
-  open(`<h3>${novo?'Novo prato':esc(x.prato)}</h3>
+  open(`<h3>${viaForm?'Vou levar um prato':novo?'Novo prato':esc(x.prato)}</h3>
   <label>Prato<input name="prato" value="${esc(x.prato)}" placeholder="Lasanha" required></label>
   <label>Tipo<select name="tipo"><option value="s">Salgado</option><option value="d" ${x.tipo==='d'?'selected':''}>Doce</option></select></label>
   <label>Quem leva<input id="mq" type="search" placeholder="Buscar nome" autocomplete="off"></label>
   <div class="mem" id="mem">${ord.map(p=>`<label data-nm="${esc(p.nome.toLowerCase())}"><input type="checkbox" name="m" value="${esc(p.id)}" ${sel.has(p.id)?'checked':''}>${esc(p.nome)}${outro[p.id]?`<small>já leva ${esc(outro[p.id])}</small>`:''}</label>`).join('')}</div>
   <p class="sm" id="msel"></p>
   <label>Observação (opcional)<input name="obs" value="${esc(x.obs||'')}" placeholder="sem lactose, sem glúten…"></label>
-  <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>
+  <div class="two"><button value="ok" type="submit">${viaForm?'Enviar':'Salvar'}</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>
   ${novo?'':'<button value="del" type="submit" class="danger" formnovalidate>Remover prato</button>'}`,
   (sub,f)=>{if(sub==='del'){save(()=>{S.pratos=S.pratos.filter(y=>y.id!==x.id)},'removeu '+x.prato);return}
     const u={prato:String(f.get('prato')||'').trim(),tipo:f.get('tipo')==='d'?'d':'s',obs:String(f.get('obs')||'').trim(),membros:f.getAll('m').map(String)};
     if(!u.prato)return;if(!u.membros.length&&!x.familia){$('#msel').textContent='Marque pelo menos uma pessoa que vai levar o prato.';return false}
+    if(viaForm){enviar(u);return false}
     save(()=>{let y=S.pratos.find(z=>z.id===x.id);if(!y){y={id:x.id};S.pratos.push(y)}Object.assign(y,u);if(u.membros.length)delete y.familia},(novo?'adicionou ':'editou ')+u.prato)});
   const upd=()=>{const n=[...df.querySelectorAll('#mem input:checked')].map(i=>i.parentElement.textContent.replace(/já leva.*$/,'').trim());$('#msel').textContent=n.length?'Marcados: '+n.join(', '):'Marque quem vai levar este prato.'};
   df.oninput=e=>{if(e.target.id==='mq'){const q=e.target.value.trim().toLowerCase();df.querySelectorAll('#mem label').forEach(l=>{l.style.display=!q||l.dataset.nm.includes(q)?'':'none'})}else upd()};
@@ -309,7 +314,12 @@ function dCfg(){open(`<h3>Ajustar valores</h3>
   <div class="two"><button value="ok" type="submit">Salvar</button><button value="x" type="submit" class="sec" formnovalidate>Cancelar</button></div>`,
   (sub,f)=>save(()=>{S.titulo=String(f.get('titulo')||'').trim()||S.titulo;S.valorAdulto=num(f.get('va'));S.chope.preco=num(f.get('cp'));S.chope.litrosPorPessoa=num(f.get('cl'))},'ajustou valores'))}
 
-function txtPratos(){const P=S.pratos,g=t=>P.filter(x=>x.tipo===t).sort((a,b)=>a.prato.localeCompare(b.prato,'pt-BR'));
+async function enviar(u){const bs=df.querySelectorAll('button');bs.forEach(b=>b.disabled=true);$('#msel').textContent='Enviando…';
+  const nomes=quem(u);
+  try{const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...u,nomes})});const j=await r.json();
+    if(!j.ok)throw new Error(j.erro||'erro');dlg.close();msg('Prato enviado: '+u.prato+'. Obrigado!');await loadFP(true)}
+  catch(e){bs.forEach(b=>b.disabled=false);$('#msel').textContent='Não consegui enviar. Confira a internet e tente de novo.'}}
+function txtPratos(){const P=allP(),g=t=>P.filter(x=>x.tipo===t).sort((a,b)=>a.prato.localeCompare(b.prato,'pt-BR'));
   const bl=(t,L)=>L.length?'*'+t+' ('+L.length+')*\n'+L.map(x=>'• '+x.prato+' — '+quem(x)+(x.obs?' ('+x.obs+')':'')).join('\n'):'';
   return ['*'+(S.titulo||'Réveillon')+' — pratos* 🍽️',bl('Salgados',g('s')),bl('Doces',g('d')),location.href.split('#')[0]+'#pra'].filter(Boolean).join('\n\n')}
 async function shareTxt(t,ok){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
@@ -320,7 +330,7 @@ async function cobranca(){const C=calc();const L=S.pessoas.filter(p=>['pendente'
   try{await navigator.clipboard.writeText(t);msg('Lista copiada. É só colar no WhatsApp.')}catch(e){open(`<h3>Copie a mensagem</h3><textarea style="width:100%;min-height:220px;font:inherit;padding:10px;border-radius:12px">${esc(t)}</textarea><button value="x" type="submit">Fechar</button>`,()=>{})}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('dialog'))return;
-  if(b.dataset.t){ui.tab=b.dataset.t;history.replaceState(null,'','#'+ui.tab);render();return}
+  if(b.dataset.t){ui.tab=b.dataset.t;history.replaceState(null,'','#'+ui.tab);render();if(ui.tab==='pra')loadFP();return}
   if(b.dataset.f){ui.f=b.dataset.f;render();return}
   if(b.dataset.pf){ui.pf=b.dataset.pf;render();return}
   if(b.dataset.r){dPrato(S.pratos.find(x=>x.id===b.dataset.r));return}
@@ -328,7 +338,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(b.dataset.c){dItem(S.compras.find(c=>c.id===b.dataset.c));return}
   if(b.dataset.k){const c=S.compras.find(x=>x.id===b.dataset.k);save(()=>{c.ok=!c.ok},(c.ok?'desmarcou ':'comprou ')+c.item);return}
   const a=b.dataset.a;
-  if(a==='expw')shareTxt(txtPratos(),'Lista de pratos copiada. É só colar no WhatsApp.');else if(a==='addp')dPessoa();else if(a==='addr')dPrato();else if(a==='addc')dItem();else if(a==='cfg')dCfg();else if(a==='cobr')cobranca();
+  if(a==='envr')dPrato(null,true);else if(a==='expw')shareTxt(txtPratos(),'Lista de pratos copiada. É só colar no WhatsApp.');else if(a==='addp')dPessoa();else if(a==='addr')dPrato();else if(a==='addc')dItem();else if(a==='cfg')dCfg();else if(a==='cobr')cobranca();
   else if(a==='chok')save(()=>{S.chope.ok=!S.chope.ok},S.chope.ok?'desmarcou chope':'comprou chope');
   else if(a==='sair'){setTok('');admin=false;sha=null;render();msg('Você saiu da área do administrador neste aparelho.')}
   else if(a==='entrar'){const t=$('#tk').value.trim();if(!t)return;setTok(t);boot(true)}
@@ -341,7 +351,7 @@ async function boot(fromLogin){
     if(tok()){try{await loadAdmin();admin=true;if(fromLogin)msg('Pronto! Toque em uma pessoa para marcar o pagamento.')}catch(e){admin=false;if(e.auth){setTok('');msg('Esse token não funcionou. Confira se ele tem acesso de escrita ao repositório '+REPO+'.',1)}else msg('Não consegui falar com o GitHub agora. Mostrando a versão publicada.',1);if(!S)await loadPublic()}}
     else await loadPublic();
   }catch(e){msg('Não consegui carregar os dados. Recarregue a página.',1);return}
-  render();
+  render();loadFP(true);
 }
 countdown();setInterval(countdown,60000);
 boot();
