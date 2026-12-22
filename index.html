@@ -132,7 +132,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
 <script>
 {
 const OWNER='tuliobmoraes-spec',REPO='Reveillon-',FILE='dados.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE;
-const FORM_URL='https://script.google.com/macros/s/AKfycbwNcOd5erQ-8RMzHWujL56U_S_XpJbRVCQxX3F84flLmsDJgdnqx_4AESzDLUoWwCSYCQ/exec';
+const FORM_URL='https://script.google.com/macros/s/AKfycbxbEU4IrMZcvrmmUBNa_7PW23y8DzCv3SkH8KI8sXQ81o00Q29MCXzLgA1jOgADno19HA/exec';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+(Math.round((+n||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:(Math.round(n*100)%100?2:0),maximumFractionDigits:2});
