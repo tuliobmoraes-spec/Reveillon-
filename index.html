@@ -139,7 +139,7 @@ const brl=n=>'R$ '+(Math.round((+n||0)*100)/100).toLocaleString('pt-BR',{minimum
 const brl2=n=>'R$ '+(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=v=>{if(typeof v==='number')return v;const t=String(v||'').trim().replace(/\s|R\$/g,'');const x=t.includes(',')?t.replace(/\./g,'').replace(',','.'):t;const n=parseFloat(x);return isFinite(n)?n:0};
 const TIPO={a:'Adulto',c:'Criança',b:'Bebê'};
-let S=null,sha=null,admin=false,busy=false,FP=[],fpAt=0;
+let S=null,sha=null,admin=false,busy=false,FP=[],fpAt=0,fpOk=false;
 const allP=()=>S.pratos.concat(FP);
 const ui={tab:'pag',f:'todos',q:'',pf:'todos'};
 const tok=()=>{try{return localStorage.getItem('rev-token')||''}catch(e){return ''}};
@@ -189,17 +189,17 @@ function vPag(C){
 const quem=x=>{const n=(x.membros||[]).map(id=>(S.pessoas.find(p=>p.id===id)||{}).nome).filter(Boolean);
   return n.length?(n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0]):(x.familia||'')};
 async function loadFP(force){if(!FORM_URL||(!force&&Date.now()-fpAt<20000))return;fpAt=Date.now();
-  try{const r=await fetch(FORM_URL+'?t='+Date.now());const j=await r.json();FP=(j.pratos||[]).map(x=>({id:String(x.id),prato:String(x.prato||''),tipo:x.tipo==='d'?'d':'s',obs:String(x.obs||''),membros:(x.membros||[]).map(String),form:true}));render()}catch(e){}}
+  try{const r=await fetch(FORM_URL+'?t='+Date.now());const j=await r.json();if(!Array.isArray(j.pratos))throw 0;fpOk=true;FP=(j.pratos||[]).map(x=>({id:String(x.id),prato:String(x.prato||''),tipo:x.tipo==='d'?'d':'s',obs:String(x.obs||''),membros:(x.membros||[]).map(String),form:true}));render()}catch(e){fpOk=false;render()}}
 function vPra(){
   const P=allP(),sal=P.filter(x=>x.tipo==='s').length,doc=P.filter(x=>x.tipo==='d').length;
   const L=P.filter(x=>ui.pf==='todos'||x.tipo===ui.pf);
   const F=[['todos','Todos'],['s','Salgados'],['d','Doces']];
   const it=x=>{const inner=`<div><div class="n">${esc(x.prato)}<span class="tag ${x.tipo==='d'?'doce':'sal'}">${x.tipo==='d'?'Doce':'Salgado'}</span></div><div class="s">${esc(quem(x))}${x.obs?' · '+esc(x.obs):''}</div></div><div></div>`;
     return admin&&!x.form?`<button class="it" data-r="${esc(x.id)}">${inner}</button>`:`<div class="it">${inner}</div>`};
-  return `${FORM_URL?'<div class="cta"><b>O que você vai levar?</b><span>Cada família escolhe um prato, doce ou salgado. Marque quem vai levar e pronto.</span><button data-a="envr">Vou levar um prato</button></div>':''}<div class="cnt"><div><small>Salgados</small><span class="num">${sal}</span></div><div><small>Doces</small><span class="num">${doc}</span></div></div>
+  return `${FORM_URL&&fpOk?'<div class="cta"><b>O que você vai levar?</b><span>Cada família escolhe um prato, doce ou salgado. Marque quem vai levar e pronto.</span><button data-a="envr">Vou levar um prato</button></div>':''}<div class="cnt"><div><small>Salgados</small><span class="num">${sal}</span></div><div><small>Doces</small><span class="num">${doc}</span></div></div>
   <div class="tools"><div class="seg">${F.map(([k,t])=>`<button data-pf="${k}" aria-pressed="${ui.pf===k}">${t}</button>`).join('')}</div></div>
   <div class="fab">${admin?'<button class="sec" data-a="addr">+ Prato</button>':''}${P.length?'<button class="sec" data-a="expw">Enviar lista no grupo</button>':''}</div>
-  <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':'Ninguém avisou o prato ainda. Seja o primeiro!')+'</p>'}</div>`;
+  <div class="list">${L.map(it).join('')||'<p class="sm">'+(P.length?'Nenhum prato nesse filtro.':''+(fpOk?'Ninguém avisou o prato ainda. Seja o primeiro!':'Ninguém avisou o prato ainda.')+'')+'</p>'}</div>`;
 }
 function dPrato(x,viaForm){const novo=!x;x=x||{id:'r'+Date.now(),membros:[],prato:'',tipo:'s',obs:''};
   const sel=new Set(x.membros||[]);
