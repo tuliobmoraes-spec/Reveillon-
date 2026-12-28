@@ -460,7 +460,7 @@
    "id": "c11",
    "cat": "Descartáveis",
    "item": "Talheres descartáveis (pct 50)",
-   "qtd": 2,
+   "qtd": 4,
    "un": "pacote",
    "preco": 4.99,
    "ok": false
@@ -493,8 +493,8 @@
    "preco": 9.99
   }
  ],
- "v": 62,
- "upd": "2026-12-28T18:09:18.758Z",
+ "v": 63,
+ "upd": "2026-12-28T18:09:37.866Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
