@@ -482,10 +482,19 @@
    "un": "pacote",
    "preco": 12,
    "ok": false
+  },
+  {
+   "id": "c1798481325839",
+   "ok": false,
+   "item": "Cortina metalizada",
+   "cat": "Decoração",
+   "qtd": 1,
+   "un": "unid.",
+   "preco": 9.99
   }
  ],
- "v": 57,
- "upd": "2026-12-28T18:08:29.647Z",
+ "v": 58,
+ "upd": "2026-12-28T18:08:56.610Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
