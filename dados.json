@@ -81,7 +81,7 @@
    "id": "p11",
    "nome": "Henrique",
    "tipo": "a",
-   "chope": false,
+   "chope": true,
    "pago": 0
   },
   {
@@ -484,8 +484,8 @@
    "ok": false
   }
  ],
- "v": 45,
- "upd": "2026-12-28T00:56:03.093Z",
+ "v": 46,
+ "upd": "2026-12-28T00:57:28.445Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
