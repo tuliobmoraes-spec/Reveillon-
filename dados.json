@@ -432,10 +432,10 @@
   {
    "id": "c8",
    "cat": "Decoração",
-   "item": "Balões branco e dourado (pct 50)",
-   "qtd": 2,
+   "item": "Balao estrela",
+   "qtd": 1,
    "un": "pacote",
-   "preco": 20,
+   "preco": 7.99,
    "ok": false
   },
   {
@@ -484,8 +484,8 @@
    "ok": false
   }
  ],
- "v": 55,
- "upd": "2026-12-28T17:21:43.678Z",
+ "v": 56,
+ "upd": "2026-12-28T18:08:15.470Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
