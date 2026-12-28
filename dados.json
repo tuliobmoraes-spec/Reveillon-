@@ -444,7 +444,7 @@
    "item": "Letreiro / painel Feliz 2027",
    "qtd": 1,
    "un": "unid.",
-   "preco": 35,
+   "preco": 11.99,
    "ok": false
   },
   {
@@ -484,8 +484,8 @@
    "ok": false
   }
  ],
- "v": 56,
- "upd": "2026-12-28T18:08:15.470Z",
+ "v": 57,
+ "upd": "2026-12-28T18:08:29.647Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
