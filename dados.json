@@ -390,7 +390,7 @@
    "item": "Refrigerante cola 2 L",
    "qtd": 5,
    "un": "garrafa",
-   "preco": 11,
+   "preco": 9.99,
    "ok": false
   },
   {
@@ -484,8 +484,8 @@
    "ok": false
   }
  ],
- "v": 50,
- "upd": "2026-12-28T17:06:04.614Z",
+ "v": 51,
+ "upd": "2026-12-28T17:21:18.238Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
