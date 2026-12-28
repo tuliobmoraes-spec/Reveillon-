@@ -451,9 +451,9 @@
    "id": "c10",
    "cat": "Descartáveis",
    "item": "Pratos descartáveis (pct 10)",
-   "qtd": 10,
+   "qtd": 1,
    "un": "pacote",
-   "preco": 5,
+   "preco": 38.88,
    "ok": true
   },
   {
@@ -493,8 +493,8 @@
    "preco": 9.99
   }
  ],
- "v": 71,
- "upd": "2026-12-28T21:06:32.279Z",
+ "v": 72,
+ "upd": "2026-12-28T21:06:52.718Z",
  "pratos": [],
  "ajustes": {
   "f1797965857931": {
